@@ -17,3 +17,5 @@ class WorkloadRequest(BaseModel):
     size: int = Field(1000, ge=1, le=10000)
     unique_keys: int = Field(100, ge=2, le=200)
     seed: int = 42
+class BenchmarkRequest(CompareRequest):
+    repetitions: int = Field(3, ge=1, le=5)

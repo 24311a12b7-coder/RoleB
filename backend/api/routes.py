@@ -4,6 +4,8 @@ from api.schemas import CompareRequest, SimulateRequest, WorkloadRequest
 from database.catalog import Catalog
 from simulation.service import simulate
 from simulation.workloads import generate
+from api.schemas import BenchmarkRequest
+from benchmarks.runner import run_benchmark
 
 router = APIRouter(prefix="/api")
 catalog = Catalog()
@@ -39,3 +41,6 @@ def products():
 @router.get("/analytics")
 def analytics():
     return totals
+@router.post("/benchmark")
+def benchmark(body: BenchmarkRequest):
+    return run_benchmark(body.reference_string, body.capacity, body.repetitions)
